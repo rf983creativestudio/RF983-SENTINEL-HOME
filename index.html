@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a19">
+  <meta name="description" content="RF983 SENTINEL HOME — a privacy-conscious home security control centre prototype.">
+  <title>RF983 SENTINEL HOME | Control Centre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="RF983 Sentinel Home dashboard">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>RF983</strong><small>SENTINEL HOME</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <a class="nav-item active" href="#overview"><span class="nav-icon">◫</span> Overview</a>
+        <a class="nav-item" href="#sensors"><span class="nav-icon">⌁</span> Sensors <span class="nav-count" id="sensorCount">0</span></a>
+        <a class="nav-item" href="#activity"><span class="nav-icon">◷</span> Activity log</a>
+        <a class="nav-item" href="#devices"><span class="nav-icon">⌘</span> Devices</a>
+        <a class="nav-item" href="#settings"><span class="nav-icon">⚙</span> Settings</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection-card">
+          <span class="live-dot"></span>
+          <div><strong>Local demo active</strong><small>Hardware not connected</small></div>
+        </div>
+        <div class="sidebar-foot">A project by <strong>RF983 Creative Studios</strong><br><span>Build 0.1.0 · Prototype</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuButton" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb">Home <span>/</span> <strong>Overview</strong></div>
+        <div class="top-actions">
+          <span class="demo-pill"><span></span> SIMULATION MODE</span>
+          <button class="icon-button" id="notifyButton" title="Enable browser notifications" aria-label="Enable browser notifications">♧</button>
+          <div class="avatar">R</div>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">HOME SECURITY · CONTROL CENTRE</p>
+          <h1>Good to see you<span class="heading-period">.</span></h1>
+          <p class="subheading">A clear view of your home's entry points and system activity.</p>
+        </div>
+        <div class="date-card"><span class="date-icon">◷</span><div><strong id="currentDate">Today</strong><small id="currentTime">--:--</small></div></div>
+      </section>
+
+      <section class="notice-banner" aria-label="Prototype notice">
+        <span class="notice-symbol">i</span>
+        <p><strong>Prototype / simulation only.</strong> Sensor states and events on this page are simulated in this browser. This dashboard is not monitoring the physical house and must not be relied on for security or emergency response.</p>
+        <button id="dismissNotice" aria-label="Dismiss notice">×</button>
+      </section>
+
+      <section class="stat-grid" aria-label="System summary">
+        <article class="stat-card">
+          <div class="stat-top"><span>MONITORED POINTS</span><span class="stat-icon green">⌁</span></div>
+          <div class="stat-value" id="totalPoints">8</div><div class="stat-caption">Configured in this demo</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>SECURE (SIMULATED)</span><span class="stat-icon green">✓</span></div>
+          <div class="stat-value" id="securePoints">8 <small>/ 8</small></div><div class="stat-caption"><span class="status-dot green-dot"></span> All points closed</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>OPEN POINTS</span><span class="stat-icon amber">↗</span></div>
+          <div class="stat-value" id="openPoints">0</div><div class="stat-caption">Requires attention in demo</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>EVENTS TODAY</span><span class="stat-icon neutral">◷</span></div>
+          <div class="stat-value" id="eventCount">0</div><div class="stat-caption">Browser-local demo history</div>
+        </article>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel sensor-panel" id="sensors">
+          <div class="panel-heading">
+            <div><p class="eyebrow">ENTRY POINTS</p><h2>Home overview</h2><p class="panel-subtitle">Select a point to simulate an open or close event.</p></div>
+            <span class="soft-tag">8 DEMO SENSORS</span>
+          </div>
+          <div class="floor-block">
+            <div class="floor-heading"><span>01</span><strong>Ground floor</strong><i></i><small>4 points</small></div>
+            <div class="sensor-grid" id="groundSensors"></div>
+          </div>
+          <div class="floor-block">
+            <div class="floor-heading"><span>02</span><strong>First floor</strong><i></i><small>4 points</small></div>
+            <div class="sensor-grid" id="firstSensors"></div>
+          </div>
+          <div class="panel-footnote"><span class="legend-dot"></span> Closed <span class="legend-dot open"></span> Open <span class="legend-dot offline"></span> Not connected</div>
+        </section>
+
+        <aside class="right-column">
+          <section class="panel system-panel" id="devices">
+            <div class="panel-heading compact"><div><p class="eyebrow">SYSTEM HEALTH</p><h2>Device status</h2></div><span class="health-icon">⌘</span></div>
+            <div class="system-status"><span class="status-ring">!</span><div><strong>Awaiting hardware</strong><small>No physical controller connected</small></div></div>
+            <div class="device-row"><span class="device-symbol">▦</span><div><strong>ESP32 controller</strong><small>Not installed</small></div><span class="device-state">PLANNED</span></div>
+            <div class="device-row"><span class="device-symbol">◉</span><div><strong>Door contacts</strong><small>Demo sensors only</small></div><span class="device-state">SIMULATED</span></div>
+            <div class="device-row"><span class="device-symbol">▣</span><div><strong>Camera</strong><small>Purchase deferred</small></div><span class="device-state">PLANNED</span></div>
+          </section>
+
+          <section class="panel quick-panel">
+            <div class="panel-heading compact"><div><p class="eyebrow">DEVELOPMENT TOOLS</p><h2>Quick actions</h2></div></div>
+            <button class="action-button" id="testAlert"><span class="action-icon">⌁</span><span><strong>Test silent alert</strong><small>Generate a sample notification</small></span><b>→</b></button>
+            <button class="action-button" id="simulateAll"><span class="action-icon">↻</span><span><strong>Run demo sequence</strong><small>Simulate a few entry events</small></span><b>→</b></button>
+            <button class="action-button" id="exportLog"><span class="action-icon">⇩</span><span><strong>Export activity</strong><small>Download your demo event log</small></span><b>→</b></button>
+          </section>
+        </aside>
+      </div>
+
+      <section class="panel activity-panel" id="activity">
+        <div class="panel-heading">
+          <div><p class="eyebrow">RECENT EVENTS</p><h2>Activity log</h2><p class="panel-subtitle">Events generated in this browser only.</p></div>
+          <div class="activity-actions"><button class="text-button" id="clearLog">Clear history</button><a class="text-button" href="#activity" id="viewAll">View all ↓</a></div>
+        </div>
+        <div class="table-wrap">
+          <table><thead><tr><th>EVENT</th><th>LOCATION</th><th>DATE &amp; TIME</th><th>TYPE</th><th>STATUS</th></tr></thead><tbody id="eventRows"><tr class="empty-row"><td colspan="5">No events yet. Use a sensor tile or quick action to generate a demo event.</td></tr></tbody></table>
+        </div>
+      </section>
+
+      <section class="settings-strip" id="settings">
+        <div><span class="settings-icon">⚙</span><div><strong>Privacy-first by design</strong><small>No hidden cameras, no siren, and no cloud account required for this local prototype.</small></div></div>
+        <span class="build-label">RF983 SENTINEL HOME <b>·</b> 0.1.0</span>
+      </section>
+      <footer class="footer">© <span id="year"></span> RF983 Creative Studios <span>·</span> SENTINEL HOME is an independent home-monitoring prototype.</footer>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
