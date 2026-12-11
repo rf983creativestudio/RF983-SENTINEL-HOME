@@ -1,6 +1,6 @@
 # RF983 SENTINEL HOME
 
-A lightweight, privacy-first home monitoring project by RF983 Creative Studios.
+A lightweight, privacy-first home monitoring project by RF983 Mad Theory.
 
 ## Current stage
 
@@ -44,4 +44,4 @@ The current stage costs ₹0 and uses no paid service. Hardware prices and the f
 
 Static website: open `index.html` locally or deploy using GitHub Pages / Cloudflare Pages. No build step is required.
 
-© RF983 Creative Studios.
+© RF983 Mad Theory.
