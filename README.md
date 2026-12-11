@@ -22,6 +22,14 @@ This repository is a static planning dashboard. It does not connect to sensors, 
 - Keep local event recording useful even when internet is unavailable, if the eventual hardware supports it.
 - Mains electrical work must be handled by a qualified electrician.
 
+## Proposed system architecture
+- Begin with one magnetic contact sensor at the main entrance and one ESP32 controller as a proof of concept.
+- Add only confirmed external doors and accessible windows after a physical walkthrough.
+- Consider balcony / terrace access only where an actual outside-access door or gate exists.
+- Keep the controller near the staircase only if a safe power point and reliable Wi-Fi are confirmed; the final location is not yet selected.
+- Record events locally first, then add silent internet notifications after testing.
+- The current website describes a design proposal, not a deployed or tested security system.
+
 ## Planned development order
 1. Confirm actual external doors, accessible windows and balcony/terrace access.
 2. Choose a simple controller and magnetic contact sensors after checking Wi-Fi and power.
