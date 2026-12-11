@@ -27,7 +27,7 @@
 </section>
 <section class="summary">
 <div><span class="summary-number">02</span><span class="summary-label">FLOORS</span></div>
-<div><span class="summary-number">13</span><span class="summary-label">SPACES NOTED</span></div>
+<div><span class="summary-number">09</span><span class="summary-label">NON-PRIVATE SPACES MAPPED</span></div>
 <div><span class="summary-number">04</span><span class="summary-label">BATHROOMS EXCLUDED</span></div>
 </section>
 <section class="section-heading"><div><p class="eyebrow">HOUSE LAYOUT</p><h2>Spaces in the plan</h2></div><p>Room list only — not sensor locations.</p></section>
@@ -52,6 +52,30 @@
 </ul>
 </section>
 </div>
+<section class="section-heading system-heading"><div><p class="eyebrow">HOW THE SYSTEM WILL WORK</p><h2>A simple, staged setup</h2></div><p>Design concept — no devices installed.</p></section>
+<section class="system-grid">
+<article class="system-step"><span class="step-number">01</span><div class="step-icon">⌑</div><h3>Door &amp; window sensors</h3><p>Small magnetic contact sensors detect when an agreed entry door or accessible window opens or closes.</p><span class="step-note">Entry points only</span></article>
+<article class="system-step"><span class="step-number">02</span><div class="step-icon">⌘</div><h3>Local controller</h3><p>An ESP32-based controller receives sensor changes and records events. Its final position depends on power and signal tests.</p><span class="step-note">Staircase area to test</span></article>
+<article class="system-step"><span class="step-number">03</span><div class="step-icon">↗</div><h3>Silent notifications</h3><p>When the internet is available and alerts are configured, the system can send a quiet notification. No siren is planned.</p><span class="step-note">Later software phase</span></article>
+</section>
+<section class="placement-card">
+<div class="placement-head"><div><p class="eyebrow">PROPOSED SENSOR PRIORITY</p><h2>Where protection may be needed</h2></div><span class="review-pill">Walkthrough required</span></div>
+<div class="placement-row"><span class="priority">01</span><div><strong>Main entrance</strong><p>First sensor candidate. Detect door open / close events.</p></div><span class="candidate">First prototype</span></div>
+<div class="placement-row"><span class="priority">02</span><div><strong>Accessible ground-floor windows / outside doors</strong><p>Only openings that can actually be reached from outside; confirm each one in person.</p></div><span class="candidate">To confirm</span></div>
+<div class="placement-row"><span class="priority">03</span><div><strong>Balcony and terrace access</strong><p>Consider contact sensors only on doors or gates that form an outside access route.</p></div><span class="candidate">To confirm</span></div>
+<div class="placement-row"><span class="priority">—</span><div><strong>Halls, bedrooms and bathrooms</strong><p>No room surveillance or indoor motion sensors in the first design.</p></div><span class="excluded">Not planned</span></div>
+</section>
+<section class="access-card">
+<p class="eyebrow">BUILD ORDER</p>
+<h2>Start with one working entrance sensor.</h2>
+<div class="build-list">
+<div><span>1</span><p><strong>Bench test</strong><small>One contact sensor + one ESP32, powered safely from a certified low-voltage adapter.</small></p></div>
+<div><span>2</span><p><strong>Test at the main entrance</strong><small>Confirm reliable open / close detection and local event recording.</small></p></div>
+<div><span>3</span><p><strong>Check range and power</strong><small>Test Wi-Fi near the proposed controller location; only then plan additional sensors.</small></p></div>
+<div><span>4</span><p><strong>Add silent alerts</strong><small>Configure notifications after local detection is stable. Internet loss must not be mistaken for a door event.</small></p></div>
+</div>
+<p class="small-note">We will not run exposed cables across stairways or connect anything directly to mains wiring. Any fixed electrical work must be done by a qualified electrician.</p>
+</section>
 <section class="privacy-card">
 <div class="privacy-mark">✓</div>
 <div><p class="eyebrow">PRIVACY BOUNDARY</p><h2>Private spaces stay private.</h2><p>All 4 bathrooms are explicitly excluded. No cameras or motion monitoring inside bedrooms or bathrooms. Any future sensors should be limited to agreed doors, windows and shared access points — never used to watch people inside a room.</p></div>
