@@ -1,47 +1,62 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101817"><meta name="description" content="RF983 SENTINEL HOME — privacy-first home monitoring control centre.">
-<title>RF983 SENTINEL HOME | Control Centre</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css"><script src="assets/app.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f6f2">
+<meta name="description" content="RF983 SENTINEL HOME — a simple home security project dashboard.">
+<title>RF983 SENTINEL HOME</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar" id="sidebar">
-<a class="brand" href="#overview"><span class="brand-mark">S</span><span><b>RF983</b><small>SENTINEL HOME</small></span></a>
-<div class="nav-caption">CONTROL CENTRE</div>
-<nav>
-<a class="nav-link active" href="#overview">◫ <span>Overview</span></a><a class="nav-link" href="#sensors">⌁ <span>Entry points</span><em id="navPointCount">9</em></a><a class="nav-link" href="#activity">◷ <span>Activity history</span></a><a class="nav-link" href="#devices">▦ <span>Devices</span></a><a class="nav-link" href="#settings">⚙ <span>Preferences</span></a>
-</nav>
-<div class="side-bottom"><div class="local-state"><i></i><div><b>Local simulation</b><small>Hardware not connected</small></div></div><small class="copyright">A project by <b>RF983 Creative Studios</b><br>Build 0.2.0 · Major foundation</small></div>
-</aside>
-<main class="main" id="overview">
-<header class="topbar"><button class="menu-btn" id="menuButton" aria-label="Open menu">☰</button><div class="crumb">HOME <span>/</span> CONTROL CENTRE</div><div class="top-tools"><span class="sim-pill"><i></i> SIMULATION MODE</span><button class="outline-btn" id="notifyButton">Enable alerts</button><span class="user-mark">R</span></div></header>
-<section class="hero"><div><p class="kicker">HOME SECURITY · PRIVATE CONTROL CENTRE</p><h1>Stay aware.<br><span>Stay in control.</span></h1><p class="muted hero-copy">A single view of entry points, system readiness and household activity.</p></div><div class="time-card"><small>LOCAL TIME</small><b id="clockDate">—</b><strong id="clockTime">—</strong><span>Simulation workspace</span></div></section>
-<div class="notice" id="prototypeNotice"><b>i</b><p><strong>Prototype only.</strong> All sensor states and events are simulated and stored in this browser. No physical monitoring, live device connection or emergency response is active.</p><button id="dismissNotice" aria-label="Dismiss notice">×</button></div>
-<section class="metrics">
-<article class="metric"><span>CONFIGURED POINTS</span><b id="metricTotal">9</b><small>Across two floors</small></article>
-<article class="metric"><span>CLOSED · SIMULATED</span><b id="metricClosed">9</b><small>Points currently shown closed</small></article>
-<article class="metric warning-metric"><span>OPEN · SIMULATED</span><b id="metricOpen">0</b><small>Needs review in this demo</small></article>
-<article class="metric"><span>EVENTS TODAY</span><b id="metricEvents">0</b><small>Saved in this browser</small></article>
-</section>
-<section class="section-head" id="sensors"><div><p class="kicker">HOUSE MAP · ENTRY MONITORING</p><h2>Home entry points</h2><p class="muted">Use the controls to test how a connected contact sensor will behave.</p></div><span class="section-tag">2 FLOORS · 9 DEMO POINTS</span></section>
-<div class="floor-layout">
-<section class="floor-card"><div class="floor-title"><span>01</span><div><b>Ground floor</b><small>Shared and access areas</small></div><em>5 POINTS</em></div><div class="point-grid" id="groundPoints"></div></section>
-<section class="floor-card"><div class="floor-title"><span>02</span><div><b>First floor</b><small>Upper-floor access areas</small></div><em>4 POINTS</em></div><div class="point-grid" id="firstPoints"></div></section>
+<header class="topbar">
+<a class="brand" href="#"><span class="brand-icon">S</span><span><strong>RF983</strong><small>SENTINEL HOME</small></span></a>
+<span class="project-label">HOME SECURITY PROJECT</span>
+</header>
+<main>
+<section class="intro">
+<div class="intro-copy">
+<p class="eyebrow">A SIMPLER WAY TO KEEP AN EYE ON HOME</p>
+<h1>Home, at a glance.</h1>
+<p class="lead">A simple overview of the areas we plan to monitor as RF983 SENTINEL HOME takes shape.</p>
 </div>
-<section class="section-head section-spaced"><div><p class="kicker">SYSTEM READINESS</p><h2>Connected equipment</h2><p class="muted">Planned hardware is shown separately from real, connected devices.</p></div></section>
-<section class="device-grid" id="devices">
-<article class="device-card"><div class="device-icon">⌘</div><div><b>ESP32 controller</b><small>Main controller · Not purchased</small></div><span class="state planned">PLANNED</span></article>
-<article class="device-card"><div class="device-icon">⌑</div><div><b>Magnetic contacts</b><small>Door / window sensors · Not installed</small></div><span class="state planned">PLANNED</span></article>
-<article class="device-card"><div class="device-icon">◉</div><div><b>Camera</b><small>Purchase deliberately deferred</small></div><span class="state deferred">DEFERRED</span></article>
-<article class="device-card"><div class="device-icon">⌁</div><div><b>Network link</b><small>No device connection configured</small></div><span class="state offline">OFFLINE</span></article>
+<div class="status-card"><span class="status-dot"></span><div><strong>Under development</strong><small>No hardware connected yet</small></div></div>
 </section>
-<section class="panel activity-panel" id="activity"><div class="panel-head"><div><p class="kicker">AUDIT TRAIL</p><h2>Activity history</h2><p class="muted">A local record of simulated state changes.</p></div><div class="toolbar"><input id="eventSearch" type="search" placeholder="Search events…" aria-label="Search events"><select id="eventFilter" aria-label="Filter events"><option value="all">All events</option><option value="open">Opened</option><option value="closed">Closed</option></select><button class="outline-btn" id="exportButton">Export CSV</button></div></div><div class="table-scroll"><table><thead><tr><th>EVENT</th><th>LOCATION</th><th>DATE &amp; TIME</th><th>SOURCE</th><th>STATE</th></tr></thead><tbody id="eventRows"><tr><td colspan="5" class="empty">No events recorded yet. Try a simulated sensor control.</td></tr></tbody></table></div><div class="table-foot"><span id="eventSummary">Showing 0 events</span><button class="text-btn" id="clearButton">Clear local history</button></div></section>
-<section class="bottom-grid" id="settings"><article class="panel"><p class="kicker">PREFERENCES</p><h2>Alert behaviour</h2><p class="muted">Choose which simulated events may create a browser notification.</p><label class="setting-row"><span><b>Notify when a point opens</b><small>Browser permission is requested separately.</small></span><input type="checkbox" id="openAlerts" checked></label><label class="setting-row"><span><b>Notify when a point closes</b><small>Usually less important for entry monitoring.</small></span><input type="checkbox" id="closeAlerts"></label><label class="setting-row"><span><b>Keep this browser's demo data</b><small>States and history remain on this device.</small></span><input type="checkbox" id="rememberData" checked></label></article><article class="panel"><p class="kicker">DEVELOPMENT TOOLS</p><h2>Test the workflow</h2><p class="muted">These actions create clearly labelled simulation events only.</p><button class="wide-action" id="testAlert">↗ <span><b>Test an entry alert</b><small>Generate one sample opening event</small></span></button><button class="wide-action" id="demoSequence">↻ <span><b>Run a house activity sequence</b><small>Simulate several open / close events</small></span></button><button class="wide-action" id="resetDemo">⟲ <span><b>Reset demo state</b><small>Close all points and clear history</small></span></button></article></section>
-<footer>© <span id="year"></span> RF983 Creative Studios <span>·</span> SENTINEL HOME <span>·</span> 0.2.0</footer>
-</main></div><div class="toast-stack" id="toastStack" aria-live="polite"></div>
-</body></html>
+<section class="summary">
+<div><span class="summary-number">02</span><span class="summary-label">FLOORS</span></div>
+<div><span class="summary-number">09</span><span class="summary-label">PLANNED ENTRY POINTS</span></div>
+<div><span class="summary-number">₹0</span><span class="summary-label">SPENT ON THIS BUILD</span></div>
+</section>
+<section class="section-heading"><div><p class="eyebrow">HOUSE OVERVIEW</p><h2>Areas to plan</h2></div><p>These are planning labels, not live sensors.</p></section>
+<div class="floor-grid">
+<section class="floor-card">
+<div class="floor-header"><span class="floor-number">01</span><div><h3>Ground floor</h3><p>Shared and access areas</p></div><span class="count">5 AREAS</span></div>
+<ul class="area-list">
+<li><span class="area-symbol">↗</span><span>Main entrance</span><span class="planned">Planned</span></li>
+<li><span class="area-symbol">⌂</span><span>Hall 1</span><span class="planned">Planned</span></li>
+<li><span class="area-symbol">⌂</span><span>Hall 2 window</span><span class="planned">Planned</span></li>
+<li><span class="area-symbol">⌑</span><span>Kitchen access</span><span class="planned">Planned</span></li>
+<li><span class="area-symbol">▤</span><span>Work area</span><span class="planned">Planned</span></li>
+</ul>
+</section>
+<section class="floor-card">
+<div class="floor-header"><span class="floor-number">02</span><div><h3>First floor</h3><p>Upper-floor access areas</p></div><span class="count">4 AREAS</span></div>
+<ul class="area-list">
+<li><span class="area-symbol">⌂</span><span>Bedroom 1 access</span><span class="planned">Planned</span></li>
+<li><span class="area-symbol">⌂</span><span>Bedroom 2 access</span><span class="planned">Planned</span></li>
+<li><span class="area-symbol">⌂</span><span>Bedroom 3 access</span><span class="planned">Planned</span></li>
+<li><span class="area-symbol">↗</span><span>Balcony / terrace access</span><span class="planned">Planned</span></li>
+</ul>
+</section>
+</div>
+<section class="next-card">
+<div class="next-icon">✳</div>
+<div><p class="eyebrow">CURRENT FOCUS</p><h2>Build the foundations first.</h2><p>We are preparing the layout and project structure before buying sensors, a controller or a camera. Real monitoring and alerts will be added only after the hardware is installed and tested.</p></div>
+</section>
+<footer><span>RF983 SENTINEL HOME</span><span>·</span><span>By RF983 Creative Studios</span></footer>
+</main>
+</body>
+</html>
