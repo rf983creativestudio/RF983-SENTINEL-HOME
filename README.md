@@ -8,8 +8,8 @@ This repository is a static planning dashboard. It does not connect to sensors, 
 
 ### House plan currently recorded
 - Two floors.
-- Ground floor: two halls, kitchen and work area.
-- First floor: three bedrooms, balcony and terrace access.
+- Ground floor: Hall 1, Bedroom 1, kitchen and work area.
+- First floor: Hall 2, Bedrooms 2 and 3, balcony and terrace access.
 - Four bathrooms are explicitly excluded from monitoring.
 - Exact door/window sensor positions are not yet confirmed; the house needs a physical walkthrough first.
 
